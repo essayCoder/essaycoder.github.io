@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="毒舌鹦鹉（DuShe）隐私政策：所有数据仅存本机，不联网、不上传、不收集个人信息。">
 <title>隐私协议 · 毒舌鹦鹉</title>
 <style>
   :root {
@@ -13,6 +14,7 @@
     --gray-bg: #f4f4f2;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body {
     background: var(--paper);
     color: var(--ink);
@@ -37,7 +39,28 @@
   .date {
     color: var(--pencil-lt);
     font-size: 13px;
-    margin-bottom: 34px;
+    margin-bottom: 18px;
+  }
+  .lang-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 30px;
+  }
+  .lang-switcher button {
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 4px 14px;
+    border: 1.2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .lang-switcher button.active {
+    background: var(--ink);
+    color: var(--paper);
   }
   h2 {
     font-size: 20px;
@@ -99,82 +122,328 @@
     margin-top: 10px;
   }
   a { color: var(--ink); }
-  .tag {
-    display: inline-block;
-    border: 1.2px solid var(--ink);
-    border-radius: 999px;
-    padding: 1px 12px;
-    font-size: 13px;
-    margin-right: 6px;
-    background: var(--paper);
+  .lang-panel[lang="zh-Hant"] { font-family: "PingFang TC", "Songti TC", "Hannotate TC", serif; }
+  .lang-panel[lang="en"] { font-family: Georgia, "Times New Roman", serif; }
+  .lang-panel[lang="ar"] {
+    font-family: "Geeza Pro", "Noto Naskh Arabic", "Times New Roman", serif;
+    direction: rtl;
+    text-align: right;
   }
+  .lang-panel[lang="ar"] li { padding-left: 0; padding-right: 22px; }
+  .lang-panel[lang="ar"] li::before { left: auto; right: 4px; }
 </style>
 </head>
 <body>
 <div class="page">
 
-  <h1>隐私协议</h1>
-  <div class="subtitle">毒舌鹦鹉（DuShe）· 这是一只不联网的鹦鹉，它看完就忘不了。</div>
-  <div class="date">生效日期：2026 年 10 月 14 日 ｜ 最近更新：2026 年 10 月 14 日</div>
+  <div class="lang-switcher" role="group" aria-label="Language / 语言 / 語言 / اللغة">
+    <button type="button" data-lang="zh-CN" class="active" aria-pressed="true">简体中文</button>
+    <button type="button" data-lang="zh-Hant" aria-pressed="false">繁體中文</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+    <button type="button" data-lang="ar" aria-pressed="false">العربية</button>
+  </div>
 
-  <div class="promise">
-    <p><strong>一句话版本：你的数据不出这台手机。</strong></p>
+  <!-- 简体中文 -->
+  <section class="lang-panel" lang="zh-CN">
+    <h1>隐私协议</h1>
+    <div class="subtitle">毒舌鹦鹉（DuShe）· 这是一只不联网的鹦鹉，它看完就忘不了。</div>
+    <div class="date">生效日期：2026 年 10 月 14 日 ｜ 最近更新：2026 年 12 月 2 日</div>
+
+    <div class="promise">
+      <p><strong>一句话版本：你的数据不出这台手机。</strong></p>
+      <ul>
+        <li>我们没有服务器，收集不到你的任何数据——不是「不收」，是「无处可收」。</li>
+        <li>所有记录（黑历史、体面值、专注战绩）只保存在你的设备与 App 本体内。</li>
+        <li>不需要注册，不设账号，没有邮箱、手机号、身份信息。</li>
+      </ul>
+    </div>
+
+    <h2><span class="no">01</span>我们访问哪些权限</h2>
+    <div class="card">
+      <h3>📸 相机</h3>
+      <p>仅在你主动「求饶」时调用一次，拍下的自拍直接写入黑历史作为「求饶留耻」凭证。照片保存在 App 沙盒内，我们不会读取你的相册，也不会有任何人（包括开发者）看到这张照片——它只在你自己的黑历史里。</p>
+    </div>
+    <div class="card">
+      <h3>⏳ 屏幕使用时间（Family Controls）</h3>
+      <p>用于读取你选择监督的 App 名称与使用时长，并在超时或熬夜时段执行系统级封锁。授权由 iOS 系统弹窗完成，Apple 直接将结果授予本 App；我们只能读到「哪个 App、用了多久」，<strong>读不到任何 App 内的内容</strong>（聊天、浏览记录、输入内容一概不可见）。</p>
+    </div>
+    <div class="card">
+      <h3>🔔 通知</h3>
+      <p>用于在落锁前预警、超时封锁、被抓、以及毒舌吐槽时提醒你。通知内容为预置文案，不含你的个人数据。</p>
+    </div>
+
+    <h2><span class="no">02</span>我们收集什么</h2>
+    <p>以下数据全部<strong>仅存本机</strong>，用于实现功能本身：</p>
     <ul>
-      <li>我们没有服务器，收集不到你的任何数据——不是「不收」，是「无处可收」。</li>
-      <li>所有记录（黑历史、体面值、专注战绩）只保存在你的设备与 App 本体内。</li>
-      <li>不需要注册，不设账号，没有邮箱、手机号、身份信息。</li>
+      <li>你的自定规矩（熬夜锁时间、每日限额、毒舌等级）</li>
+      <li>违规与求饶记录（黑历史）、连续干净天数、体面值</li>
+      <li>专注会话（时长、被抓次数、你填写的放弃理由）</li>
+      <li>求饶自拍照片（仅存本机沙盒）</li>
+      <li>你选择监督的 App / 网站 / 分类集合</li>
     </ul>
-  </div>
+    <p class="muted">我们不收集：姓名、手机号、邮箱、设备通讯录、定位、健康数据、支付信息、任何可识别个人身份的信息。</p>
 
-  <h2><span class="no">01</span>我们访问哪些权限</h2>
-  <div class="card">
-    <h3>📸 相机</h3>
-    <p>仅在你主动「求饶」时调用一次，拍下的自拍直接写入黑历史作为「求饶留耻」凭证。照片保存在 App 沙盒内，我们不会读取你的相册，也不会有任何人（包括开发者）看到这张照片——它只在你自己的黑历史里。</p>
-  </div>
-  <div class="card">
-    <h3>⏳ 屏幕使用时间（Family Controls）</h3>
-    <p>用于读取你选择监督的 App 名称与使用时长，并在超时或熬夜时段执行系统级封锁。授权由 iOS 系统弹窗完成，Apple 直接将结果授予本 App；我们只能读到「哪个 App、用了多久」，<strong>读不到任何 App 内的内容</strong>（聊天、浏览记录、输入内容一概不可见）。</p>
-  </div>
-  <div class="card">
-    <h3>🔔 通知</h3>
-    <p>用于在落锁前预警、超时封锁、被抓、以及毒舌吐槽时提醒你。通知内容为预置文案，不含你的个人数据。</p>
-  </div>
+    <h2><span class="no">03</span>数据去了哪里</h2>
+    <p>没有第三方，没有统计 SDK，没有广告 SDK，没有云同步，没有任何网络请求上传你的数据。</p>
+    <p>App 内的小组件（Widget）与灵动岛通过 iOS App Group 在本机共享数据，不离开设备。</p>
+    <p>录音、剪贴板、通讯录、照片库（除自拍外）等敏感权限，本 App 一概不申请。</p>
 
-  <h2><span class="no">02</span>我们收集什么</h2>
-  <p>以下数据全部<strong>仅存本机</strong>，用于实现功能本身：</p>
-  <ul>
-    <li>你的自定规矩（熬夜锁时间、每日限额、毒舌等级）</li>
-    <li>违规与求饶记录（黑历史）、连续干净天数、体面值</li>
-    <li>专注会话（时长、被抓次数、你填写的放弃理由）</li>
-    <li>求饶自拍照片（仅存本机沙盒）</li>
-    <li>你选择监督的 App / 网站 / 分类集合</li>
-  </ul>
-  <p class="muted">我们不收集：姓名、手机号、邮箱、设备通讯录、定位、健康数据、支付信息、任何可识别个人身份的信息。</p>
+    <h2><span class="no">04</span>数据会存在多久</h2>
+    <p>只要你不删 App，黑历史就一直在——<strong>这是产品设计，不是隐私限制</strong>。黑历史在 v1 版本内不提供删除入口，「赖账」不符合本 App 人设。</p>
+    <p>彻底删除你自己的数据：删除 App 即可，所有本机数据随之清空，无任何备份残留。</p>
 
-  <h2><span class="no">03</span>数据去了哪里</h2>
-  <p>没有第三方，没有统计 SDK，没有广告 SDK，没有云同步，没有任何网络请求上传你的数据。</p>
-  <p>App 内的小组件（Widget）与灵动岛通过 iOS App Group 在本机共享数据，不离开设备。</p>
-  <p>录音、剪贴板、通讯录、照片库（除自拍外）等敏感权限，本 App 一概不申请。</p>
+    <h2><span class="no">05</span>儿童隐私</h2>
+    <p>本 App 不面向 13 岁以下儿童，也不主动收集儿童信息。</p>
 
-  <h2><span class="no">04</span>数据会存在多久</h2>
-  <p>只要你不删 App，黑历史就一直在——<strong>这是产品设计，不是隐私限制</strong>。黑历史在 v1 版本内不提供删除入口，「赖账」不符合本 App 人设。</p>
-  <p>彻底删除你自己的数据：删除 App 即可，所有本机数据随之清空，无任何备份残留。</p>
+    <h2><span class="no">06</span>Apple 特殊说明</h2>
+    <p>屏幕使用时间授权由 Apple 系统层管理，撤销授权请前往「设置 → 屏幕使用时间」；本 App 的所有权限也可在「设置 → 隐私与安全性」中逐项关闭。</p>
 
-  <h2><span class="no">05</span>儿童隐私</h2>
-  <p>本 App 不面向 13 岁以下儿童，也不主动收集儿童信息。</p>
+    <h2><span class="no">07</span>协议变更</h2>
+    <p>若未来发生隐私实践变更，将在此页面更新生效日期；重大变更会以 App 内通知形式告知。本协议仅涉及本机行为，变更不会追溯已删除的数据（因为根本不存在）。</p>
 
-  <h2><span class="no">06</span>Apple 特殊说明</h2>
-  <p>屏幕使用时间授权由 Apple 系统层管理，撤销授权请前往「设置 → 屏幕使用时间」；本 App 的所有权限也可在「设置 → 隐私与安全性」中逐项关闭。</p>
+    <h2><span class="no">08</span>联系我们</h2>
+    <p>对隐私有疑问，可通过 App Store 页面提供的联系方式，或产品支持页面（技术支持）中提供的渠道联系我们。</p>
 
-  <h2><span class="no">07</span>协议变更</h2>
-  <p>若未来发生隐私实践变更，将在此页面更新生效日期；重大变更会以 App 内通知形式告知。本协议仅涉及本机行为，变更不会追溯已删除的数据（因为根本不存在）。</p>
+    <hr class="rule">
+    <footer>毒舌鹦鹉 · 毒舌是对外的，隐私是对内的<br>© 2026 DuShe. All rights reserved.</footer>
+  </section>
 
-  <h2><span class="no">08</span>联系我们</h2>
-  <p>对隐私有疑问，可通过 App Store 页面提供的联系方式，或产品支持页面（技术支持）中提供的渠道联系我们。</p>
+  <!-- 繁體中文 -->
+  <section class="lang-panel" lang="zh-Hant" hidden>
+    <h1>隱私權協議</h1>
+    <div class="subtitle">毒舌鸚鵡（DuShe）· 這是一隻不聯網的鸚鵡，牠看完就忘不了。</div>
+    <div class="date">生效日期：2026 年 10 月 14 日 ｜ 最近更新：2026 年 12 月 2 日</div>
 
-  <hr class="rule">
-  <footer>毒舌鹦鹉 · 毒舌是对外的，隐私是对内的<br>© 2026 DuShe. All rights reserved.</footer>
+    <div class="promise">
+      <p><strong>一句話版本：你的資料不出這台手機。</strong></p>
+      <ul>
+        <li>我們沒有伺服器，收集不到你的任何資料——不是「不收」，是「無處可收」。</li>
+        <li>所有紀錄（黑歷史、體面值、專注戰績）只儲存在你的裝置與 App 本體內。</li>
+        <li>不需要註冊，不設帳號，沒有電子郵件、手機號碼、身分資訊。</li>
+      </ul>
+    </div>
+
+    <h2><span class="no">01</span>我們存取哪些權限</h2>
+    <div class="card">
+      <h3>📸 相機</h3>
+      <p>僅在你主動「求饒」時呼叫一次，拍下的自拍直接寫入黑歷史作為「求饒留恥」憑證。照片保存在 App 沙盒內，我們不會讀取你的相簿，也不會有任何其他人（包括開發者）看到這張照片——它只在你自己的黑歷史裡。</p>
+    </div>
+    <div class="card">
+      <h3>⏳ 螢幕使用時間（Family Controls）</h3>
+      <p>用於讀取你選擇監督的 App 名稱與使用時長，並在超時或熬夜時段執行系統層級封鎖。授權由 iOS 系統彈窗完成，Apple 直接將結果授予本 App；我們只能讀到「哪個 App、用了多久」，<strong>讀不到任何 App 內的內容</strong>（聊天、瀏覽紀錄、輸入內容一概不可見）。</p>
+    </div>
+    <div class="card">
+      <h3>🔔 通知</h3>
+      <p>用於在落鎖前預警、超時封鎖、被抓、以及毒舌吐槽時提醒你。通知內容為預設文案，不含你的個人資料。</p>
+    </div>
+
+    <h2><span class="no">02</span>我們收集什麼</h2>
+    <p>以下資料全部<strong>僅存本機</strong>，用於實現功能本身：</p>
+    <ul>
+      <li>你的自訂規矩（熬夜鎖時間、每日限額、毒舌等級）</li>
+      <li>違規與求饒紀錄（黑歷史）、連續乾淨天數、體面值</li>
+      <li>專注階段（時長、被抓次數、你填寫的放棄理由）</li>
+      <li>求饒自拍照片（僅存本機沙盒）</li>
+      <li>你選擇監督的 App / 網站 / 分類集合</li>
+    </ul>
+    <p class="muted">我們不收集：姓名、手機號碼、電子郵件、裝置通訊錄、定位、健康資料、付款資訊、任何可識別個人身分的資訊。</p>
+
+    <h2><span class="no">03</span>資料去了哪裡</h2>
+    <p>沒有第三方，沒有統計 SDK，沒有廣告 SDK，沒有雲端同步，沒有任何網路請求上傳你的資料。</p>
+    <p>App 內的小工具（Widget）與動態島透過 iOS App Group 在本機共享資料，不離開裝置。</p>
+    <p>錄音、剪貼簿、通訊錄、照片庫（除自拍外）等敏感權限，本 App 一概不申請。</p>
+
+    <h2><span class="no">04</span>資料會保存多久</h2>
+    <p>只要你不刪 App，黑歷史就一直在——<strong>這是產品設計，不是隱私限制</strong>。黑歷史在 v1 版本內不提供刪除入口，「賴帳」不符合本 App 人設。</p>
+    <p>徹底刪除你自己的資料：刪除 App 即可，所有本機資料隨之清空，無任何備份殘留。</p>
+
+    <h2><span class="no">05</span>兒童隱私</h2>
+    <p>本 App 不面向 13 歲以下兒童，也不主動收集兒童資訊。</p>
+
+    <h2><span class="no">06</span>Apple 特殊說明</h2>
+    <p>螢幕使用時間授權由 Apple 系統層管理，撤銷授權請前往「設定 → 螢幕使用時間」；本 App 的所有權限也可在「設定 → 隱私權與安全性」中逐項關閉。</p>
+
+    <h2><span class="no">07</span>協議變更</h2>
+    <p>若未來發生隱私實踐變更，將在此頁面更新生效日期；重大變更會以 App 內通知形式告知。本協議僅涉及本機行為，變更不會追溯已刪除的資料（因為根本不存在）。</p>
+
+    <h2><span class="no">08</span>聯絡我們</h2>
+    <p>對隱私有疑問，可透過 App Store 頁面提供的聯絡方式，或產品支援頁面（技術支援）中提供的管道聯絡我們。</p>
+
+    <hr class="rule">
+    <footer>毒舌鸚鵡 · 毒舌是對外的，隱私是對內的<br>© 2026 DuShe. All rights reserved.</footer>
+  </section>
+
+  <!-- English -->
+  <section class="lang-panel" lang="en" hidden>
+    <h1>Privacy Policy</h1>
+    <div class="subtitle">Sassy Parrot (DuShe) — a parrot that never connects to the internet, and never forgets what it sees.</div>
+    <div class="date">Effective date: October 14, 2026 ｜ Last updated: December 2, 2026</div>
+
+    <div class="promise">
+      <p><strong>The short version: your data never leaves this phone.</strong></p>
+      <ul>
+        <li>We have no server, so there's nothing for us to collect — not "we don't collect," but "there's nowhere to send it."</li>
+        <li>All records (your rap sheet, dignity score, focus wins) live only on your device and inside the app.</li>
+        <li>No registration, no account, no email, phone number, or identity details.</li>
+      </ul>
+    </div>
+
+    <h2><span class="no">01</span>What we access</h2>
+    <div class="card">
+      <h3>📸 Camera</h3>
+      <p>Used only once, when you choose to "beg for mercy." The selfie goes straight into your rap sheet as proof of shame. Photos stay in the app's sandbox. We never read your photo library, and no one — including the developer — can see that photo. It's only in your own history.</p>
+    </div>
+    <div class="card">
+      <h3>⏳ Screen Time (Family Controls)</h3>
+      <p>Used to read the names and usage time of the apps you choose to monitor, and to enforce system-level locks when limits are hit or during bedtime. Authorization is granted through an iOS system dialog directly by Apple; we can only read "which app, for how long" — <strong>never any content inside those apps</strong> (messages, browsing history, and typed text are completely invisible to us).</p>
+    </div>
+    <div class="card">
+      <h3>🔔 Notifications</h3>
+      <p>Used for pre-lock warnings, lock alerts, catch alerts, and the occasional roast. Notification text is prewritten and contains none of your personal data.</p>
+    </div>
+
+    <h2><span class="no">02</span>What we collect</h2>
+    <p>All of the following stays <strong>on your device only</strong>, to make the features work:</p>
+    <ul>
+      <li>Your custom rules (bedtime lock hours, daily limits, roast level)</li>
+      <li>Violation and mercy records (rap sheet), clean-streak days, dignity score</li>
+      <li>Focus sessions (duration, catch count, and the excuse you wrote when you gave up)</li>
+      <li>Mercy selfies (stored in the local sandbox only)</li>
+      <li>The apps / websites / categories you choose to monitor</li>
+    </ul>
+    <p class="muted">We do not collect: name, phone number, email, contacts, location, health data, payment details, or any personally identifiable information.</p>
+
+    <h2><span class="no">03</span>Where your data goes</h2>
+    <p>Nowhere. No third parties, no analytics SDKs, no ad SDKs, no cloud sync, and no network requests that upload your data.</p>
+    <p>Widgets and Live Activities share data locally through iOS App Group — it never leaves the device.</p>
+    <p>We never ask for sensitive permissions such as microphone recording, clipboard, contacts, or photo library (except the selfie you take inside the app).</p>
+
+    <h2><span class="no">04</span>How long data is kept</h2>
+    <p>As long as you keep the app, your rap sheet stays — <strong>that's a product decision, not a privacy limitation</strong>. There's no delete button for the rap sheet in v1; denying your own bad behavior doesn't fit this app's personality.</p>
+    <p>To erase everything: just delete the app. All local data is cleared with it, with no backups left behind.</p>
+
+    <h2><span class="no">05</span>Children's privacy</h2>
+    <p>This app is not directed at children under 13, and we don't knowingly collect information from them.</p>
+
+    <h2><span class="no">06</span>Apple-specific notes</h2>
+    <p>Screen Time authorization is managed by Apple at the system level. To revoke it, go to Settings → Screen Time. All app permissions can also be turned off individually under Settings → Privacy &amp; Security.</p>
+
+    <h2><span class="no">07</span>Changes to this policy</h2>
+    <p>If our privacy practices ever change, we'll update the effective date on this page. Material changes will also be announced with an in-app notice. This policy only covers on-device behavior; changes won't retroactively affect deleted data (because it never existed anywhere else).</p>
+
+    <h2><span class="no">08</span>Contact us</h2>
+    <p>Questions about privacy? Use the contact details on the App Store page, or reach us through the support channels listed on the product support page (Technical Support).</p>
+
+    <hr class="rule">
+    <footer>Sassy Parrot — sassy on the outside, private on the inside<br>© 2026 DuShe. All rights reserved.</footer>
+  </section>
+
+  <!-- العربية -->
+  <section class="lang-panel" lang="ar" hidden>
+    <h1>سياسة الخصوصية</h1>
+    <div class="subtitle">الببغاء اللاذع (DuShe) — ببغاء لا يتصل بالإنترنت، ولا ينسى ما رآه.</div>
+    <div class="date">تاريخ النفاذ: 14 أكتوبر 2026 ｜ آخر تحديث: 2 ديسمبر 2026</div>
+
+    <div class="promise">
+      <p><strong>النسخة المختصرة: بياناتك لا تخرج من هذا الهاتف.</strong></p>
+      <ul>
+        <li>ليس لدينا خادم، لذلك لا يوجد شيء لنجمعه — ليس «لا نجمع»، بل «لا مكان نرسل إليه».</li>
+        <li>كل السجلات (سجل الفضائح، درجة الكرامة، إنجازات التركيز) محفوظة على جهازك فقط وداخل التطبيق.</li>
+        <li>لا تسجيل، ولا حساب، ولا بريد إلكتروني أو رقم هاتف أو بيانات هوية.</li>
+      </ul>
+    </div>
+
+    <h2><span class="no">01</span>ما الذي نصل إليه</h2>
+    <div class="card">
+      <h3>📸 الكاميرا</h3>
+      <p>تُستخدم مرة واحدة فقط عندما تختار «طلب الرحمة». تُنقل السلفي مباشرة إلى سجل الفضائح كدليل على الخزي. تبقى الصور داخل مساحة التطبيق المعزولة (sandbox). لا نقرأ معرض الصور، ولا يمكن لأي شخص — بما في ذلك المطوّر — رؤية هذه الصورة. هي موجودة في سجلك الخاص فقط.</p>
+    </div>
+    <div class="card">
+      <h3>⏳ وقت الشاشة (Family Controls)</h3>
+      <p>يُستخدم لقراءة أسماء التطبيقات التي تختار مراقبتها ومدة استخدامها، ولتنفيذ الحظر على مستوى النظام عند تجاوز الحد أو أثناء وقت النوم. تمنح Apple الإذن مباشرة عبر نافذة نظام iOS؛ نستطيع قراءة «أي تطبيق، وكم من الوقت» فقط — <strong>ولا نرى أي محتوى داخل تلك التطبيقات</strong> (الرسائل، سجل التصفح، والنصوص المكتوبة غير مرئية لنا تمامًا).</p>
+    </div>
+    <div class="card">
+      <h3>🔔 الإشعارات</h3>
+      <p>تُستخدم للتحذير قبل القفل، ولتنبيهات القفل والضبط، وللتعليقات اللاذعة. نصوص الإشعارات مكتوبة مسبقًا ولا تحتوي على أي من بياناتك الشخصية.</p>
+    </div>
+
+    <h2><span class="no">02</span>ما الذي نجمعه</h2>
+    <p>كل ما يلي محفوظ <strong>على جهازك فقط</strong>، لتعمل الميزات:</p>
+    <ul>
+      <li>قواعدك المخصصة (ساعات قفل النوم، الحدود اليومية، مستوى اللاذع)</li>
+      <li>سجلات المخالفات والرحمة (سجل الفضائح)، والأيام النظيفة المتتالية، ودرجة الكرامة</li>
+      <li>جلسات التركيز (المدة، عدد مرات الضبط، والسبب الذي كتبته عند الاستسلام)</li>
+      <li>صور الرحمة (محفوظة في المساحة المعزولة المحلية فقط)</li>
+      <li>التطبيقات / المواقع / الفئات التي تختار مراقبتها</li>
+    </ul>
+    <p class="muted">لا نجمع: الاسم، رقم الهاتف، البريد الإلكتروني، جهات الاتصال، الموقع، بيانات الصحة، بيانات الدفع، أو أي معلومات تحدد هويتك شخصيًا.</p>
+
+    <h2><span class="no">03</span>أين تذهب بياناتك</h2>
+    <p>إلى لا مكان. لا أطراف ثالثة، ولا حزم تحليلات، ولا حزم إعلانات، ولا مزامنة سحابية، ولا طلبات شبكة ترفع بياناتك.</p>
+    <p>تشارك الأدوات (Widgets) والعرض الحي (Live Activities) البيانات محليًا عبر iOS App Group — ولا تخرج من الجهاز.</p>
+    <p>لا نطلب أبدًا أذونات حساسة مثل التسجيل الصوتي، أو الحافظة، أو جهات الاتصال، أو مكتبة الصور (باستثناء السلفي التي تلتقطها داخل التطبيق).</p>
+
+    <h2><span class="no">04</span>كم تبقى البيانات</h2>
+    <p>طالما لم تحذف التطبيق، فإن سجل الفضائح يبقى — <strong>هذا قرار تصميم، وليس قيدًا على الخصوصية</strong>. لا يوجد زر لحذف السجل في الإصدار v1؛ رفض اعترافك بذنوبك لا يناسب شخصية هذا التطبيق.</p>
+    <p>لحذف كل شيء نهائيًا: احذف التطبيق فقط. تُمسح جميع البيانات المحلية معه، دون أي نسخة احتياطية.</p>
+
+    <h2><span class="no">05</span>خصوصية الأطفال</h2>
+    <p>هذا التطبيق غير موجّه للأطفال دون 13 عامًا، ولا نجمع معلوماتهم عن قصد.</p>
+
+    <h2><span class="no">06</span>ملاحظات خاصة بـ Apple</h2>
+    <p>إذن وقت الشاشة تديره Apple على مستوى النظام. لإلغائه، اذهب إلى الإعدادات ← وقت الشاشة. يمكن أيضًا إيقاف جميع أذونات التطبيق واحدًا تلو الآخر من الإعدادات ← الخصوصية والأمان.</p>
+
+    <h2><span class="no">07</span>تغييرات السياسة</h2>
+    <p>إذا تغيّرت ممارسات الخصوصية يومًا ما، سنحدّث تاريخ النفاذ في هذه الصفحة. وسيتم إعلامك بالتغييرات الجوهرية عبر إشعار داخل التطبيق. تغطي هذه السياسة السلوك على الجهاز فقط؛ ولن تُطبَّق بأثر رجعي على بيانات حُذفت (لأنها لم تكن موجودة في أي مكان آخر أصلًا).</p>
+
+    <h2><span class="no">08</span>تواصل معنا</h2>
+    <p>لديك سؤال عن الخصوصية؟ استخدم بيانات التواصل في صفحة التطبيق على App Store، أو تواصل معنا عبر قنوات الدعم المدرجة في صفحة الدعم التقني.</p>
+
+    <hr class="rule">
+    <footer>الببغاء اللاذع — لاذع من الخارج، خاص من الداخل<br>© 2026 DuShe. All rights reserved.</footer>
+  </section>
 
 </div>
+<script>
+(function () {
+  var titles = {
+    'zh-CN': '隐私协议 · 毒舌鹦鹉',
+    'zh-Hant': '隱私權協議 · 毒舌鸚鵡',
+    'en': 'Privacy Policy · Sassy Parrot',
+    'ar': 'سياسة الخصوصية · الببغاء اللاذع'
+  };
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.lang-panel'));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.lang-switcher button'));
+
+  function setLang(lang) {
+    if (!titles[lang]) lang = 'zh-CN';
+    panels.forEach(function (p) { p.hidden = p.getAttribute('lang') !== lang; });
+    buttons.forEach(function (b) {
+      var active = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    document.title = titles[lang];
+    try { localStorage.setItem('dushe-privacy-lang', lang); } catch (e) {}
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem('dushe-privacy-lang'); } catch (e) {}
+  if (!saved) {
+    var pref = (navigator.language || '').toLowerCase();
+    if (pref.indexOf('ar') === 0) saved = 'ar';
+    else if (pref.indexOf('zh-tw') === 0 || pref.indexOf('zh-hk') === 0 || pref.indexOf('zh-hant') === 0) saved = 'zh-Hant';
+    else if (pref.indexOf('zh') === 0) saved = 'zh-CN';
+    else saved = 'en';
+  }
+  setLang(saved);
+})();
+</script>
 </body>
 </html>
