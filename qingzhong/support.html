@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术支持 · Support — 轻重</title>
+<style>
+  :root{
+    --paper:#f6f1e7; --paper2:#ede5d6; --ink:#2f2a24; --ink2:#7a7062;
+    --terra:#b8522c; --sage:#5d7a52; --hairline:#e3dacb; --card:#fffdf8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:linear-gradient(180deg,var(--paper),var(--paper2));
+    color:var(--ink); min-height:100vh;
+    font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:"Songti SC","Noto Serif SC",Georgia,serif}
+  .wrap{max-width:720px;margin:0 auto;padding:48px 24px 96px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.05em}
+  .brand .bar{width:5px;height:20px;border-radius:3px;background:var(--terra)}
+  .lang{display:flex;gap:8px}
+  .lang button{
+    border:1px solid var(--hairline);background:var(--card);color:var(--ink2);
+    padding:6px 14px;border-radius:999px;font-size:14px;cursor:pointer;
+  }
+  .lang button.on{background:var(--terra);border-color:var(--terra);color:#fff}
+  h1{font-size:34px;margin-bottom:8px}
+  .lead{color:var(--ink2);font-size:16px;margin-bottom:36px}
+  .card{
+    background:var(--card);border:1px solid var(--hairline);border-radius:16px;
+    padding:20px 24px;margin-bottom:14px;box-shadow:0 2px 12px rgba(90,60,30,.05);
+  }
+  details summary{
+    cursor:pointer;font-weight:600;font-size:16px;list-style:none;
+    display:flex;align-items:center;gap:10px;
+  }
+  details summary::before{content:"+";color:var(--terra);font-size:20px;width:20px;flex-shrink:0}
+  details[open] summary::before{content:"–"}
+  details p{margin-top:10px;color:var(--ink)}
+  h2{font-size:19px;margin:36px 0 14px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--terra)}
+  .contact{
+    background:linear-gradient(135deg,rgba(184,82,44,.08),rgba(193,146,46,.08));
+    border:1px solid var(--hairline);border-radius:16px;padding:24px 28px;margin-top:16px;
+  }
+  .contact a{color:var(--terra);font-weight:600;text-decoration:none}
+  footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--hairline);color:var(--ink2);font-size:14px}
+  a{color:var(--terra)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="bar"></span>轻重 · Qingzhong</div>
+    <div class="lang">
+      <button id="btn-zh" class="on" onclick="setLang('zh')">中文</button>
+      <button id="btn-en" onclick="setLang('en')">English</button>
+    </div>
+  </header>
+
+  <!-- ===================== 中文 ===================== -->
+  <div id="zh">
+    <h1 class="serif">技术支持</h1>
+    <p class="lead">关于「轻重」体重趋势 App 的常见问题与帮助。</p>
+
+    <h2>常见问题</h2>
+
+    <div class="card"><details open>
+      <summary>我的数据存在哪里？会上传吗？</summary>
+      <p>全部保存在你的 iPhone 本地，不经过任何服务器。App 无需注册、无需登录，开发者也无法访问你的数据。详见<a href="privacy.html">隐私政策</a>。</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>为什么今天的体重涨了，是不是真的胖了？</summary>
+      <p>大概率不是。体重受水分、盐分、碳水、激素等影响，单日波动 1–2 公斤很常见。轻重用 7 日均重还原真实趋势，并对每次明显波动给出可能原因（如经期、高盐、熬夜）。</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>如何把数据同步到 Apple 健康？</summary>
+      <p>「我的 → Apple 健康」开启开关并授权即可。开启后新记录会写入健康 App；也可以点「从 Apple 健康导入历史体重」把已有数据导入轻重（按日去重，不会重复）。</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>轻重 Pro 是什么？会自动续费吗？</summary>
+      <p>Pro 是一次买断的功能扩展（行为标签、个人规律、经期分析、目标预测、每周报告、健康同步与导出），不会自动续费、没有订阅。购买与你的 Apple ID 绑定，换手机后在「我的 → 恢复购买」即可找回。</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>记错了怎么办？</summary>
+      <p>在「记录」页的最近记录或「日历」页点选对应记录，即可修改体重、日期、时段、备注、标签，或删除该条记录。</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>如何导出或删除全部数据？</summary>
+      <p>「我的 → 导出 CSV」可把全部记录导出为表格文件；「我的 → 清除全部数据」会删除本机所有记录（不可恢复，建议先导出备份）。</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>提醒通知不生效？</summary>
+      <p>请确认 iOS「设置 → 通知 → 轻重」已允许通知，且 App 内「我的 → 提醒」已开启。提醒为本地通知，无需联网。</p>
+    </details></div>
+
+    <h2>联系我们</h2>
+    <div class="contact">
+      <p>遇到任何问题或有改进建议，欢迎邮件联系，我们通常会在 48 小时内回复：</p>
+      <p style="margin-top:8px"><a href="mailto:support@example.com">support@example.com</a>（请替换为你的邮箱）</p>
+    </div>
+  </div>
+
+  <!-- ===================== English ===================== -->
+  <div id="en" class="hidden">
+    <h1 class="serif">Support</h1>
+    <p class="lead">Frequently asked questions and help for the Qingzhong weight-trend app.</p>
+
+    <h2>FAQ</h2>
+
+    <div class="card"><details open>
+      <summary>Where is my data stored? Is it uploaded anywhere?</summary>
+      <p>Everything stays on your iPhone. The app requires no account or sign-in, and the developer cannot access your data. See the <a href="privacy.html">Privacy Policy</a>.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>My weight went up today — did I actually gain fat?</summary>
+      <p>Most likely not. Weight is affected by water, salt, carbs and hormones; daily swings of 1–2 kg are normal. Qingzhong uses a 7-day average to show your real trend and explains notable changes (period, salty food, late nights…).</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>How do I sync with Apple Health?</summary>
+      <p>Go to You → Apple Health and enable the toggle. New entries are then written to the Health app, and you can also import past weights (deduplicated by day, nothing is doubled).</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>What is Qingzhong Pro? Does it auto-renew?</summary>
+      <p>Pro is a one-time, lifetime unlock: behavior tags, pattern analysis, cycle insights, goal forecast, weekly reports, Health sync and export. No subscription, no auto-renewal. Purchases are tied to your Apple ID — use "Restore Purchases" on a new device.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>I logged a wrong entry. Can I fix it?</summary>
+      <p>Yes. Tap any entry in the Recent list (Log tab) or on the Calendar to edit weight, date, time of day, note and tags — or delete it.</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>How do I export or erase my data?</summary>
+      <p>You → Export CSV saves all entries as a spreadsheet file. You → Clear all data deletes everything on the device permanently (export a backup first).</p>
+    </details></div>
+
+    <div class="card"><details>
+      <summary>Daily reminder isn't showing?</summary>
+      <p>Check iOS Settings → Notifications → Qingzhong is allowed, and the reminder toggle in You → Reminders is on. Reminders are local notifications and work offline.</p>
+    </details></div>
+
+    <h2>Contact</h2>
+    <div class="contact">
+      <p>For any issue or suggestion, email us — we usually reply within 48 hours:</p>
+      <p style="margin-top:8px"><a href="mailto:support@example.com">support@example.com</a> (replace with your email)</p>
+    </div>
+  </div>
+
+  <footer>
+    <span data-zh="© 2026 轻重 · 只为把体重记明白 ｜ <a href='privacy.html'>隐私政策</a>" data-en="© 2026 Qingzhong · Weight tracking, made clear">© 2026 轻重 · 只为把体重记明白</span>
+  </footer>
+</div>
+
+<script>
+function setLang(l){
+  document.getElementById('zh').classList.toggle('hidden', l!=='zh');
+  document.getElementById('en').classList.toggle('hidden', l!=='en');
+  document.getElementById('btn-zh').classList.toggle('on', l==='zh');
+  document.getElementById('btn-en').classList.toggle('on', l==='en');
+  document.documentElement.lang = l==='zh' ? 'zh-CN' : 'en';
+  try{ localStorage.setItem('qz-lang', l); }catch(e){}
+}
+(function(){
+  var saved=null;
+  try{ saved=localStorage.getItem('qz-lang'); }catch(e){}
+  if(!saved){ saved=(navigator.language||'zh').startsWith('zh')?'zh':'en'; }
+  setLang(saved);
+})();
+</script>
+</body>
+</html>

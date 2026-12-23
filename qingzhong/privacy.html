@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>隐私政策 · Privacy Policy — 轻重</title>
+<style>
+  :root{
+    --paper:#f6f1e7; --paper2:#ede5d6; --ink:#2f2a24; --ink2:#7a7062;
+    --terra:#b8522c; --hairline:#e3dacb; --card:#fffdf8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:linear-gradient(180deg,var(--paper),var(--paper2));
+    color:var(--ink); min-height:100vh;
+    font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:"Songti SC","Noto Serif SC",Georgia,serif}
+  .wrap{max-width:720px;margin:0 auto;padding:48px 24px 96px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.05em}
+  .brand .bar{width:5px;height:20px;border-radius:3px;background:var(--terra)}
+  .lang{display:flex;gap:8px}
+  .lang button{
+    border:1px solid var(--hairline);background:var(--card);color:var(--ink2);
+    padding:6px 14px;border-radius:999px;font-size:14px;cursor:pointer;
+  }
+  .lang button.on{background:var(--terra);border-color:var(--terra);color:#fff}
+  h1{font-size:34px;margin-bottom:8px}
+  .meta{color:var(--ink2);font-size:14px;margin-bottom:36px}
+  h2{font-size:19px;margin:32px 0 10px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--terra)}
+  p{margin-bottom:12px;color:var(--ink)}
+  ul{margin:0 0 14px 1.3em;color:var(--ink)}
+  li{margin-bottom:6px}
+  .card{
+    background:var(--card);border:1px solid var(--hairline);border-radius:16px;
+    padding:24px 28px;margin-bottom:20px;box-shadow:0 2px 12px rgba(90,60,30,.05);
+  }
+  .highlight{font-weight:600;color:var(--terra)}
+  footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--hairline);color:var(--ink2);font-size:14px}
+  a{color:var(--terra)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="bar"></span>轻重 · Qingzhong</div>
+    <div class="lang">
+      <button id="btn-zh" class="on" onclick="setLang('zh')">中文</button>
+      <button id="btn-en" onclick="setLang('en')">English</button>
+    </div>
+  </header>
+
+  <!-- ===================== 中文 ===================== -->
+  <div id="zh">
+    <h1 class="serif">隐私政策</h1>
+    <div class="meta">生效日期：2026 年 12 月 ｜ 适用版本：1.0 及以上</div>
+
+    <div class="card">
+      <p class="highlight">核心原则：轻重不收集你的任何个人数据。</p>
+    </div>
+
+    <h2>我们存储什么、存在哪里</h2>
+    <ul>
+      <li>你在 App 内记录的体重、日期、时段、状态标签、备注、经期标记，全部保存在你的设备本地（App 沙盒数据库）。</li>
+      <li>这些数据不会上传到任何服务器，不经过任何第三方服务，开发者也无法访问。</li>
+      <li>卸载 App 即删除全部数据（你自己导出的 CSV 文件除外）。</li>
+    </ul>
+
+    <h2>Apple 健康（可选功能）</h2>
+    <ul>
+      <li>仅在你主动开启「同步到 Apple 健康」后，App 才会读写你的体重数据（Body Mass）。</li>
+      <li>读写均在设备本地完成，不经过网络，不保留副本。</li>
+      <li>你可以随时在 iOS「设置 → 隐私与安全性 → 健康 → 轻重」中撤销授权。</li>
+    </ul>
+
+    <h2>提醒通知</h2>
+    <p>每日提醒使用 iOS 本地通知实现，不依赖任何推送服务器，不收集设备标识符。</p>
+
+    <h2>分析与广告</h2>
+    <ul>
+      <li>App 内没有任何广告 SDK、统计埋点或第三方追踪代码。</li>
+      <li>应用内购买由 Apple App Store 处理，App 仅在你的设备本地读取购买凭证以解锁功能。</li>
+    </ul>
+
+    <h2>儿童隐私</h2>
+    <p>本 App 不面向 13 岁以下儿童，不收集任何儿童数据。</p>
+
+    <h2>政策更新与联系</h2>
+    <p>若本政策发生变更，将在本页面更新生效日期。如有疑问，请联系：
+      <a href="mailto:support@example.com">support@example.com</a>（请替换为你的邮箱）</p>
+  </div>
+
+  <!-- ===================== English ===================== -->
+  <div id="en" class="hidden">
+    <h1 class="serif">Privacy Policy</h1>
+    <div class="meta">Effective: December 2026 ｜ Applies to version 1.0 and later</div>
+
+    <div class="card">
+      <p class="highlight">Core principle: Qingzhong collects no personal data whatsoever.</p>
+    </div>
+
+    <h2>What is stored, and where</h2>
+    <ul>
+      <li>Weights, dates, time-of-day, behavior tags, notes and period marks you log are stored only in the app's sandbox database on your device.</li>
+      <li>None of this data is ever uploaded to any server or transmitted through any third-party service. The developer cannot access it.</li>
+      <li>Deleting the app removes all data (except CSV files you exported yourself).</li>
+    </ul>
+
+    <h2>Apple Health (optional)</h2>
+    <ul>
+      <li>The app reads or writes Body Mass data only after you explicitly enable "Sync to Apple Health".</li>
+      <li>All HealthKit access happens on-device — no network transfer, no retained copies.</li>
+      <li>You can revoke access anytime in iOS Settings → Privacy & Security → Health → Qingzhong.</li>
+    </ul>
+
+    <h2>Reminders</h2>
+    <p>Daily reminders use iOS local notifications. No push servers are involved and no device identifiers are collected.</p>
+
+    <h2>Analytics &amp; advertising</h2>
+    <ul>
+      <li>The app contains no advertising SDKs, no analytics, and no third-party trackers.</li>
+      <li>In-app purchases are processed by Apple; the app only reads your purchase entitlement on-device to unlock features.</li>
+    </ul>
+
+    <h2>Children's privacy</h2>
+    <p>The app is not directed at children under 13 and collects no data from children.</p>
+
+    <h2>Updates &amp; contact</h2>
+    <p>If this policy changes, the effective date above will be updated. Questions:
+      <a href="mailto:support@example.com">support@example.com</a> (replace with your email)</p>
+  </div>
+
+  <footer>
+    <span data-zh="© 2026 轻重 · 只为把体重记明白" data-en="© 2026 Qingzhong · Weight tracking, made clear">© 2026 轻重 · 只为把体重记明白</span>
+  </footer>
+</div>
+
+<script>
+function setLang(l){
+  document.getElementById('zh').classList.toggle('hidden', l!=='zh');
+  document.getElementById('en').classList.toggle('hidden', l!=='en');
+  document.getElementById('btn-zh').classList.toggle('on', l==='zh');
+  document.getElementById('btn-en').classList.toggle('on', l==='en');
+  document.documentElement.lang = l==='zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('footer span').forEach(function(s){
+    s.textContent = s.getAttribute('data-'+l) || s.textContent;
+  });
+  try{ localStorage.setItem('qz-lang', l); }catch(e){}
+}
+(function(){
+  var saved=null;
+  try{ saved=localStorage.getItem('qz-lang'); }catch(e){}
+  if(!saved){ saved=(navigator.language||'zh').startsWith('zh')?'zh':'en'; }
+  setLang(saved);
+})();
+</script>
+</body>
+</html>
